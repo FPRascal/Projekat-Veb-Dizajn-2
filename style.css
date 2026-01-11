@@ -1,0 +1,251 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.logo {
+    color: white;
+    font-weight: bold;
+}
+
+.navbar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(60deg, #446d96, #2c3e50);
+    padding: 15px;
+    position: relative;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li a {
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    display: block;
+    transition: background 0.3s;
+}
+
+.nav-links li a:hover {
+    background: #1abc9c;
+}
+
+#menu-toggle {
+    display: none;
+}
+
+.menu-icon {
+    font-size: 28px;
+    padding: 0px 5px;
+    color: white;
+    cursor: pointer;
+    transition: color 0.3s;
+    display: none;
+    user-select: none;
+}
+
+.sekcija {
+    text-align: center;
+    padding: 80px 20px;
+    position: relative;
+    height: 400px;
+    background-image: url("slike/planina.jpg");
+    background-size: 135%;
+    background-position: center top;
+}
+
+.sekcija h1 {
+    color: white;
+}
+
+.sekcija p {
+    color: white;
+}
+
+.providno {
+    background: linear-gradient(120deg, #07c7a1a2, #0e5849c3);
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.saznaj {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: white;
+    color: #16a085;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.saznaj:hover {
+    background: #ecf0f1;
+}
+
+.kartice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 40px;
+}
+
+.karta {
+    background: linear-gradient(60deg, #f3f5f5, #b8babd);
+    padding: 20px;
+    width: 850px;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.karta:hover {
+    transform: scale(1.05);
+}
+
+.contact {
+    text-align: center;
+    position: relative;
+    height: 900px;
+    background-image: url("slike/planina.jpg");
+    background-size: 185%;
+    background-position: center top;
+}
+
+.providno2 {
+    background: linear-gradient(120deg, #07c7a1a2, #0e5849c3);
+    position: absolute;
+    inset: 0;
+}
+
+.contact h1 {
+    text-align: center;
+    color: white;
+    margin-top: 50px;
+}
+
+.contact form {
+    max-width: 400px;
+    margin: 30px auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.contact input, .contact textarea {
+    margin: 10px 0;
+    padding: 10px;
+}
+
+.contact input:focus {
+    border: 2px solid #1abc9c;
+}
+
+.contact button {
+    background: #1abc9c;
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.contact button:hover {
+    background: #16a085;
+}
+
+footer {
+    position: absolute;
+    background: #2c3e50;
+    color: white;
+    text-align: center;
+    width: 100%;
+    padding: 15px 15px 15px 0px;
+    bottom: 0px;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media screen and (max-width: 1240px) {
+
+    .sekcija {
+        background-size: 160%;
+    }
+    .contact {
+        background-size: 235%;
+    }
+}
+
+@media screen and (max-width: 850px) {
+
+    .sekcija {
+        background-size: 205%;
+    }
+    .contact {
+        background-size: 285%;
+    }
+
+    .karta {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 425px) {
+
+    .sekcija {
+        background-size: 345%;
+    }
+    .contact {
+        background-size: 385%;
+    }
+
+    .contact h1 {
+        scale: 80%;
+    }
+
+    .contact form {
+        scale: 80%;
+    }
+
+    .menu-icon {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: #2c3e50;
+        flex-direction: column;
+        z-index: 1;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+    }
+
+    #menu-toggle:checked + .menu-icon + .nav-links {
+        max-height: 300px;
+    }
+
+    .nav-links li a {
+        border-top: 1px solid rgba(255,255,255,0.1);
+    }
+}
